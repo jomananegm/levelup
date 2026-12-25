@@ -1,0 +1,56 @@
+/* splash */
+#lu-splash{position:fixed;inset:0;z-index:10000;background:#05060c;display:grid;place-content:center;justify-items:center;gap:18px;color:#f5f6ff;font:700 1.4rem "Chakra Petch",system-ui;letter-spacing:.4em;transition:opacity .45s,transform .45s}
+#lu-splash.out{opacity:0;transform:scale(1.4);pointer-events:none}
+#lu-splash svg{width:120px;fill:none;stroke-width:4;animation:lug-lock .7s cubic-bezier(.2,1.4,.4,1) both}
+#lu-splash .a{stroke:#ff2e88}#lu-splash .b{stroke:#22e4ff}#lu-splash .c{stroke:#ff8a1f;stroke-width:9}
+@keyframes lug-lock{from{transform:scale(2.2) rotate(90deg);opacity:0}}
+/* neon night theme over the whole app */
+:root{--f-body:"Chakra Petch","Tajawal",system-ui,sans-serif;--f-display:"Chakra Petch","Tajawal",system-ui,sans-serif}
+html[data-theme=dark][data-accent]{--bg:#07070f;--bg2:#0c0c18;--w-bg:#10111f;--w-bg2:#191b2e;--sheet:#10111f;--surface:rgba(255,255,255,.04);--surface2:rgba(255,255,255,.08);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15)}
+html[data-accent=iris][data-theme=dark]{--accent-1:#d6206f;--accent-2:#ff7a1f;--acc:#ff5aa2;--acc-ink:#fff}
+[data-theme=dark] body{background-image:linear-gradient(rgba(34,228,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.035) 1px,transparent 1px);background-size:34px 34px;background-attachment:fixed}
+.panel,.hero{border-radius:4px!important;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.btn{border-radius:2px!important}
+.panel-h h2{letter-spacing:.04em}.panel-h h2::before{content:"";display:inline-block;width:4px;height:.9em;margin-inline-end:8px;background:linear-gradient(#ff2e88,#ff8a1f);vertical-align:-1px}
+.tabbar .fab,.qa-fab{border-radius:14px}
+/* dialogs */
+.lug-modal{position:fixed;inset:0;z-index:9000;background:rgba(3,5,14,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;animation:lug-in .25s ease}
+.lug-box{font-family:var(--f-body);position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--sheet);color:var(--text);border:1px solid var(--line2);border-radius:4px;padding:24px;animation:lug-pop .4s cubic-bezier(.2,1.5,.4,1)}
+.lug-box h2{margin:0;font-family:var(--f-display)}.lug-box h3{font-size:.9rem;margin:18px 0 8px;color:var(--muted)}
+.lug-x{position:absolute;inset-block-start:12px;inset-inline-end:12px;width:40px;height:40px;border-radius:12px;background:var(--surface2);color:var(--text);border:0;cursor:pointer}
+.lug-styles{display:flex;flex-wrap:wrap;gap:8px}
+.lug-styles button{border:1px solid var(--line2);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer}
+.lug-styles button.on{border-color:var(--acc);background:color-mix(in srgb,var(--accent-1) 28%,transparent)}
+.lug-styles button:disabled{opacity:.45;cursor:default}
+.lug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.lug-grid figure{margin:0;text-align:center;border-radius:16px;padding:6px;background:var(--surface);border:2px solid var(--rc)}
+.lug-grid canvas{width:100%}.lug-grid figcaption{display:grid;font-size:.72rem}.lug-grid small{color:var(--muted)}.lug-grid .miss{opacity:.6}
+.lug-reveal{display:grid;justify-items:center;gap:12px;padding:26px 0;position:relative;overflow:hidden;min-height:330px;align-content:center}
+.lug-chest{line-height:1;color:inherit;background:none;border:0;cursor:pointer;animation:lug-shake 1.2s ease-in-out infinite}
+.lug-card{position:relative;display:grid;justify-items:center;gap:4px;padding:12px 20px 16px;border-radius:22px;border:3px solid var(--rc);background:var(--w-bg2);box-shadow:0 0 60px -10px var(--rc);animation:lug-flip .7s cubic-bezier(.2,1.3,.4,1)}
+.lug-card i{font-style:normal;color:var(--rc);font-weight:800}
+.lug-rays{position:absolute;width:700px;height:700px;top:50%;left:50%;margin:-350px;background:repeating-conic-gradient(color-mix(in srgb,var(--rc) 20%,transparent) 0 10deg,transparent 10deg 24deg);border-radius:50%;mask:radial-gradient(#000 10%,transparent 65%);animation:lug-spin 14s linear infinite}
+@keyframes lug-in{from{opacity:0}}
+@keyframes lug-pop{from{transform:translateY(40px) scale(.9);opacity:0}}
+@keyframes lug-flip{from{transform:rotateY(180deg) scale(.3)}}
+@keyframes lug-spin{to{transform:rotate(360deg)}}
+@keyframes lug-shake{0%,60%,100%{transform:rotate(0)}65%,75%,85%{transform:rotate(-12deg) scale(1.08)}70%,80%{transform:rotate(12deg) scale(1.08)}}
+/* a little more life in the existing UI */
+.tabbar .fab{transition:transform .25s cubic-bezier(.2,1.8,.4,1)}.tabbar .fab:active{transform:rotate(90deg) scale(.9)}
+.xpbar i{position:relative;overflow:hidden}
+.xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-100%);animation:lug-sheen 3s ease-in-out infinite}
+@keyframes lug-sheen{55%,100%{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.lug-modal *,.lug-modal,#lu-splash *,.xpbar i::after{animation:none!important;transition:none!important}#lu-splash path{stroke-dashoffset:0}}
+.lug-win{color:#b6ff3b;letter-spacing:.06em;position:relative}
+.lug-tabs{margin-top:12px}
+.lug-rank{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:5px}
+.lug-rank li{display:grid;grid-template-columns:32px minmax(0,1fr) auto 56px 30px;align-items:center;gap:8px;background:var(--w-bg2);padding:8px 10px}
+.lug-rank li.self{box-shadow:inset 0 0 0 1px #ff2e88}
+.lug-rank li:first-child em{color:#ffc21a}.lug-rank em{font-style:normal;font-weight:800;font-size:1.15rem}
+.lug-rank b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lug-rank small,.lug-rank span{color:var(--muted);font-size:.74rem}
+.lug-rank strong{color:#b6ff3b;text-align:end}.lug-rank button{background:none;border:0;color:var(--muted);cursor:pointer}
+.lug-field{display:grid;gap:4px;font-size:.78rem;color:var(--muted)}
+.lug-box input{width:100%;min-width:0;background:var(--w-bg2);color:var(--text);border:1px solid var(--line2);padding:10px;font:inherit}
+.lug-main{width:100%;margin:10px 0;padding:12px;border:0;background:linear-gradient(90deg,#ff2e88,#ff8a1f);color:#0b0612;font:800 1rem var(--f-body);cursor:pointer}
+.lug-row{display:flex;gap:6px}.lug-row button{border:0;background:var(--w-bg2);color:var(--text);padding:0 16px;font:inherit;cursor:pointer}
+.lug-msg{font-size:.78rem;color:var(--muted)}
